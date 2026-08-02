@@ -1,5 +1,5 @@
 [package]
-name = "vc-adapter-webex-plugin"
+name = "adapter-webex-plugin"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,7 +13,7 @@ crate-type = ["rlib"]
 
 [dependencies]
 plugin-sdk.workspace = true
-vc-adapter-webex = { path = "../vc-adapter-webex" }
+adapter-webex = { path = "../adapter-webex" }
 vc-core.workspace = true
 
 chrono.workspace = true

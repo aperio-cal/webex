@@ -28,12 +28,12 @@
 
 use std::os::raw::{c_char, c_void};
 
+use adapter_webex::{oauth, WebexAccountConfig, WebexAdapter};
 use plugin_sdk::plugin_core::abi::OpenInstanceResult;
 use plugin_sdk::plugin_core::ffi::PluginCallResult;
 use plugin_sdk::plugin_core::vtables::{AdapterVtable, VcVtable};
 use plugin_sdk::{decode_args, open_instance_with, PluginInstance};
 use serde::Deserialize;
-use vc_adapter_webex::{oauth, WebexAccountConfig, WebexAdapter};
 use vc_core::{MeetingId, MeetingRemoval, NewMeeting, VcAdapter};
 
 plugin_sdk::vc_dispatch_helpers!(WebexAdapter);
@@ -44,7 +44,7 @@ plugin_sdk::vc_dispatch_helpers!(WebexAdapter);
 /// where the two meet.
 struct HostChannelSink;
 
-impl vc_adapter_webex::api::CredentialSink for HostChannelSink {
+impl adapter_webex::api::CredentialSink for HostChannelSink {
     fn credential_rotated(&self, scope: &str, slot: &str, value: &str, expires_at: Option<&str>) {
         let status =
             plugin_sdk::host_channel::report_credential_rotated(scope, slot, value, expires_at);

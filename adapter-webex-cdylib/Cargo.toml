@@ -1,5 +1,5 @@
 [package]
-name = "vc-adapter-webex-cdylib"
+name = "adapter-webex-cdylib"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,7 +13,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 plugin-sdk.workspace = true
-vc-adapter-webex-plugin = { path = "../vc-adapter-webex-plugin" }
+adapter-webex-plugin = { path = "../adapter-webex-plugin" }
 
 [lints]
 workspace = true

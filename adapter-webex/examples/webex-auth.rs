@@ -8,7 +8,7 @@
 //! first and only falls back to sending the secret if Webex refuses.
 //!
 //! ```text
-//! cargo run -p vc-adapter-webex --example webex-auth
+//! cargo run -p adapter-webex --example webex-auth
 //! ```
 //!
 //! Credentials come from the same place every build reads them: the
@@ -23,7 +23,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use vc_adapter_webex::oauth;
+use adapter_webex::oauth;
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() {
@@ -259,7 +259,7 @@ fn credentials_path() -> PathBuf {
             return PathBuf::from(explicit);
         }
     }
-    // CARGO_MANIFEST_DIR is <workspace>/crates/vc-adapter-webex.
+    // CARGO_MANIFEST_DIR is <workspace>/crates/adapter-webex.
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .and_then(Path::parent)

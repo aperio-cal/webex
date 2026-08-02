@@ -1,6 +1,6 @@
 //! OAuth 2.0 for Cisco Webex.
 //!
-//! Modelled on `cal_adapter_google::auth`, with four differences that come
+//! Modelled on `adapter_google::auth`, with four differences that come
 //! straight from Webex's own behaviour and are the reason this is not a copy:
 //!
 //! **The redirect URI must match EXACTLY, so the loopback port is fixed.**

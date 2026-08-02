@@ -1,5 +1,5 @@
 [package]
-name = "vc-adapter-webex"
+name = "adapter-webex"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
