@@ -3,7 +3,7 @@
 This adapter connects [Aperio](https://aperiocal.app) with Cisco Webex: the meetings of an account, and new ones for an event.
 
 Aperio is a calendar, task and contact app that is built for the keyboard and the screen reader
-first. Its core lives in [Timtam/aperio](https://github.com/Timtam/aperio), and each of its apps takes the
+first. Its core lives in [aperio-cal/aperio](https://github.com/aperio-cal/aperio), and each of its apps takes the
 adapters it wants.
 
 ## What is in here
@@ -21,7 +21,7 @@ Cargo fetches the core's crates from its repository. To try a change of the core
 one here, name your checkout of it for one run:
 
 ```sh
-cargo test --config 'patch."https://github.com/Timtam/aperio".cal-core.path="../aperio/crates/cal-core"'
+cargo test --config 'patch."https://github.com/aperio-cal/aperio".cal-core.path="../aperio/crates/cal-core"'
 ```
 
 `tests/aperio.rs` in the plugin runs what Aperio asks of every adapter.
@@ -31,14 +31,14 @@ cargo test --config 'patch."https://github.com/Timtam/aperio".cal-core.path="../
 An app names the plugin with a tag of this repository and links it in:
 
 ```toml
-adapter-webex-plugin = { git = "https://github.com/aperio-cal/webex", tag = "v0.3.0" }
+adapter-webex-plugin = { git = "https://github.com/aperio-cal/webex", tag = "v0.3.1" }
 ```
 
 ```rust
 manager.register_linked(adapter_webex_plugin::linked())?;
 ```
 
-Issues belong to [the core's repository](https://github.com/Timtam/aperio/issues), and
+Issues belong to [the core's repository](https://github.com/aperio-cal/aperio/issues), and
 [how to contribute](https://aperiocal.app/developers/contributing/) is written there too.
 
 ## Licence

@@ -45,7 +45,7 @@ jobs:
       - run: cargo test --locked --workspace
 
       # For a tablet that runs Linux on ARM; the C that comes along needs its own compiler.
-      - uses: Timtam/aperio/.github/actions/apt-packages@main
+      - uses: aperio-cal/aperio/.github/actions/apt-packages@main
         if: matrix.os == 'ubuntu-latest'
         with:
           packages: gcc-aarch64-linux-gnu
