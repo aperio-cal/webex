@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = ["adapter-webex", "adapter-webex-plugin"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.90"
+authors = ["Aperio Contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/aperio-cal/webex"
+
+[workspace.dependencies]
+# Aperio's core. An app that takes this adapter builds it against its own copy of these crates
+# (`[patch]` in the app's Cargo.toml), so they are the core of this repository's tests alone.
+adapter-checks = { git = "https://github.com/Timtam/aperio", branch = "main" }
+cal-core = { git = "https://github.com/Timtam/aperio", branch = "main" }
+oauth-loopback = { git = "https://github.com/Timtam/aperio", branch = "main" }
+plugin-sdk = { git = "https://github.com/Timtam/aperio", branch = "main" }
+vc-core = { git = "https://github.com/Timtam/aperio", branch = "main" }
+
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = [
+    "fs",
+    "io-util",
+    "macros",
+    "net",
+    "rt",
+    "rt-multi-thread",
+    "sync",
+    "time",
+] }
+tracing = "0.1"
+
+[workspace.lints.clippy]
+# A call runs on the thread that asks for it, and an iOS dispatch thread has half a megabyte of
+# stack: a big future goes to the heap (`Box::pin`).
+large_futures = "warn"
+doc_lazy_continuation = "allow"
+doc_overindented_list_items = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
